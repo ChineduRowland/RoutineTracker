@@ -1,0 +1,6 @@
+{
+  "name": "RoutineTracker",
+  "description": "Customize multi-day challenges and recurring routines, track daily or custom-interval progress, and sync reminders with Google Calendar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

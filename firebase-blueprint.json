@@ -1,0 +1,244 @@
+{
+  "entities": {
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Private notification and timezone preferences for a signed-in user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID matching document ID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "notificationsEnabled": {
+          "type": "boolean",
+          "description": "Whether in-session browser reminder alerts are enabled."
+        },
+        "defaultLeadMinutes": {
+          "type": "integer",
+          "description": "Default reminder lead time in minutes before scheduled sessions."
+        },
+        "timezone": {
+          "type": "string",
+          "description": "IANA timezone identifier for scheduling calendar events.",
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when preferences were created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when preferences were last updated."
+        }
+      },
+      "required": [
+        "userId",
+        "notificationsEnabled",
+        "defaultLeadMinutes",
+        "timezone",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Routine": {
+      "title": "Routine",
+      "description": "A customizable multi-day challenge or recurring routine tracked by a user.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique routine document identifier.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Display name of the challenge or routine.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional goal statement or daily prompt.",
+          "maxLength": 400
+        },
+        "category": {
+          "type": "string",
+          "description": "Routine domain category.",
+          "enum": ["career", "faith", "fitness", "study", "creative", "personal"]
+        },
+        "color": {
+          "type": "string",
+          "description": "UI marker accent color token.",
+          "enum": ["teal", "indigo", "amber", "rose", "slate", "cyan"]
+        },
+        "totalSessions": {
+          "type": "integer",
+          "description": "Target number of scheduled sessions (1 to 365)."
+        },
+        "startDate": {
+          "type": "string",
+          "description": "First scheduled date in YYYY-MM-DD format.",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "cadenceType": {
+          "type": "string",
+          "description": "How sessions repeat across days.",
+          "enum": ["daily", "interval", "weekdays"]
+        },
+        "intervalDays": {
+          "type": "integer",
+          "description": "Day interval when cadenceType is interval (1 to 30)."
+        },
+        "weekdays": {
+          "type": "array",
+          "description": "Weekday indices (0=Sun..6=Sat) when cadenceType is weekdays. Max 7 elements."
+        },
+        "reminderTime": {
+          "type": "string",
+          "description": "Local reminder time in HH:MM 24-hour format.",
+          "maxLength": 5,
+          "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "description": "Session duration in minutes (5 to 480)."
+        },
+        "reminderLeadMinutes": {
+          "type": "integer",
+          "description": "Minutes before session start to trigger reminder (0 to 1440)."
+        },
+        "status": {
+          "type": "string",
+          "description": "Current lifecycle state of the routine.",
+          "enum": ["active", "paused", "completed"]
+        },
+        "calendarEventId": {
+          "type": "string",
+          "description": "Linked Google Calendar recurring event ID, or empty string.",
+          "maxLength": 256
+        },
+        "calendarEventLink": {
+          "type": "string",
+          "description": "URL to open the linked Google Calendar event, or empty string.",
+          "maxLength": 512
+        },
+        "completedCount": {
+          "type": "integer",
+          "description": "Cached count of completed sessions for quick overview rendering."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the routine was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the routine was last updated."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "description",
+        "category",
+        "color",
+        "totalSessions",
+        "startDate",
+        "cadenceType",
+        "intervalDays",
+        "weekdays",
+        "reminderTime",
+        "durationMinutes",
+        "reminderLeadMinutes",
+        "status",
+        "calendarEventId",
+        "calendarEventLink",
+        "completedCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SessionLog": {
+      "title": "SessionLog",
+      "description": "Completion log for a single scheduled session date under a routine.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Log document ID matching YYYY-MM-DD session date.",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "routineId": {
+          "type": "string",
+          "description": "Parent routine document ID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "description": "Completed session date in YYYY-MM-DD format.",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "sessionNumber": {
+          "type": "integer",
+          "description": "Sequential session number (1 to 365)."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional brief reflection or progress note.",
+          "maxLength": 500
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when session was marked complete."
+        }
+      },
+      "required": [
+        "id",
+        "routineId",
+        "ownerId",
+        "date",
+        "sessionNumber",
+        "note",
+        "completedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "Private user notification and timezone settings, strictly owner-accessible."
+    },
+    "/users/{userId}/routines/{routineId}": {
+      "schema": { "$ref": "#/entities/Routine" },
+      "description": "Custom multi-day challenge routines owned by the user."
+    },
+    "/users/{userId}/routines/{routineId}/logs/{logId}": {
+      "schema": { "$ref": "#/entities/SessionLog" },
+      "description": "Per-session completion logs and optional notes stored under the parent routine."
+    }
+  }
+}
